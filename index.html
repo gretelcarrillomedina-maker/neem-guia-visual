@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#173a34" />
+  <meta name="description" content="Guía visual en español sobre el neem: cómo se ve de adulto, curiosidades, usos y cuidados básicos." />
+  <title>Neem · Guía visual del árbol</title>
+  <style>
+    :root {
+      --ink: #173a34;
+      --ink-soft: #315b50;
+      --leaf: #4f8060;
+      --leaf-deep: #2d654c;
+      --lime: #bfd36e;
+      --sun: #edb66d;
+      --paper: #f7f3e8;
+      --paper-2: #efe9d9;
+      --mist: #dfe8d4;
+      --cream: #fffaf0;
+      --line: rgba(23, 58, 52, .16);
+      --muted: #667a70;
+      --shadow: 0 24px 70px rgba(41, 64, 44, .12);
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --radius-sm: 13px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 82% 0%, rgba(237, 182, 109, .18), transparent 24rem),
+        radial-gradient(circle at 0% 34%, rgba(191, 211, 110, .16), transparent 24rem),
+        var(--paper);
+      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--lime); color: var(--ink); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 243, 232, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(23, 58, 52, .08);
+    }
+
+    .header-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .08em;
+      font-size: .82rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50% 50% 50% 8px;
+      background: var(--leaf-deep);
+      display: grid;
+      place-items: center;
+      color: var(--cream);
+      font-size: .8rem;
+      transform: rotate(-14deg);
+    }
+
+    .brand-mark span { transform: rotate(14deg); }
+
+    .nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      color: var(--ink-soft);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    .nav a { text-decoration: none; opacity: .82; transition: opacity .2s ease, color .2s ease; }
+    .nav a:hover, .nav a:focus-visible { color: var(--leaf-deep); opacity: 1; }
+
+    .header-pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--leaf-deep);
+      background: rgba(255,250,240,.5);
+    }
+
+    main { overflow: hidden; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .hero {
+      min-height: 660px;
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(30px, 6vw, 100px);
+      padding: 68px 0 80px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--leaf-deep);
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--sun);
+      display: inline-block;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { text-wrap: balance; }
+
+    h1 {
+      margin: 22px 0 22px;
+      font-size: clamp(3.4rem, 7vw, 6.5rem);
+      line-height: .91;
+      letter-spacing: -.075em;
+      max-width: 660px;
+    }
+
+    .hero-copy {
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.7vw, 1.22rem);
+      max-width: 520px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 19px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button-primary { background: var(--ink); color: var(--cream); box-shadow: 0 10px 24px rgba(23,58,52,.18); }
+    .button-secondary { border: 1px solid var(--line); color: var(--ink); background: rgba(255,250,240,.42); }
+    .button:hover, .button:focus-visible { transform: translateY(-2px); }
+    .button-primary:hover, .button-primary:focus-visible { box-shadow: 0 14px 30px rgba(23,58,52,.28); }
+
+    .hero-art {
+      min-height: 480px;
+      position: relative;
+      border-radius: 46% 46% 25px 25px;
+      background:
+        linear-gradient(160deg, rgba(255,250,240,.2), rgba(255,250,240,0) 44%),
+        var(--mist);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-art::before {
+      content: "AZADIRACHTA INDICA";
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      color: rgba(23,58,52,.47);
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .17em;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 36px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(23,58,52,.13);
+      filter: blur(8px);
+    }
+
+    .tree-hero {
+      position: absolute;
+      width: 82%;
+      height: 94%;
+      left: 10%;
+      bottom: -2%;
+    }
+
+    .hero-note {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      width: 170px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      background: rgba(255,250,240,.82);
+      color: var(--ink);
+      box-shadow: 0 9px 25px rgba(23,58,52,.12);
+      font-size: .78rem;
+      line-height: 1.35;
+    }
+    .hero-note strong { display: block; font-size: 1.05rem; margin-bottom: 3px; }
+
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 50px;
+    }
+    .fact { padding: 19px 20px 21px; background: rgba(255,250,240,.48); }
+    .fact-value { display: block; font-size: 1.2rem; font-weight: 900; letter-spacing: -.03em; }
+    .fact-label { display: block; margin-top: 3px; color: var(--muted); font-size: .78rem; }
+
+    .section { padding: 105px 0; }
+    .section-tinted { background: rgba(223,232,212,.48); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 42px; }
+    .section-kicker { color: var(--leaf-deep); font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 900; margin-bottom: 12px; }
+    h2 { font-size: clamp(2.25rem, 4.4vw, 4rem); letter-spacing: -.065em; line-height: .96; margin-bottom: 0; }
+    .section-intro { max-width: 390px; color: var(--ink-soft); margin-bottom: 3px; }
+
+    .adult-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .growth-card {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: var(--cream);
+      padding: 29px;
+    }
+    .growth-card h3 { position: relative; z-index: 2; max-width: 240px; font-size: 1.4rem; line-height: 1.05; letter-spacing: -.04em; }
+    .growth-card small { position: relative; z-index: 2; display: block; color: #bed1b9; max-width: 210px; font-size: .79rem; }
+    .growth-card svg { position: absolute; inset: 5% -1% -4% 0; width: 100%; height: 100%; }
+    .height-tag {
+      position: absolute;
+      left: 26px;
+      bottom: 32px;
+      z-index: 2;
+      padding: 11px 14px;
+      border: 1px solid rgba(255,250,240,.2);
+      border-radius: 12px;
+      color: #e5f0d4;
+      font-size: .77rem;
+      background: rgba(255,250,240,.07);
+    }
+    .height-tag b { font-size: 1.2rem; display: block; color: var(--lime); }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .detail-card {
+      min-height: 267px;
+      border: 1px solid var(--line);
+      background: rgba(255,250,240,.63);
+      border-radius: var(--radius-md);
+      padding: 23px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .detail-icon { width: 44px; height: 44px; display: grid; place-items: center; background: var(--paper-2); border-radius: 13px; color: var(--leaf-deep); }
+    .detail-icon svg { width: 25px; height: 25px; }
+    .detail-card h3 { margin: 22px 0 7px; font-size: 1.13rem; letter-spacing: -.035em; }
+    .detail-card p { color: var(--muted); font-size: .88rem; margin-bottom: 0; }
+
+    .curiosity-layout { display: grid; grid-template-columns: .83fr 1.17fr; gap: 50px; align-items: start; }
+    .curiosity-lead { color: var(--ink-soft); font-size: 1.06rem; max-width: 360px; }
+    .curiosity-stamp { display: flex; align-items: center; gap: 14px; margin-top: 34px; color: var(--leaf-deep); font-size: .78rem; font-weight: 800; }
+    .stamp-circle { width: 53px; height: 53px; border-radius: 50%; border: 1px solid rgba(79,128,96,.4); display: grid; place-items: center; color: var(--sun); font-size: 1.3rem; }
+    .curiosity-list { display: grid; gap: 12px; }
+    .curiosity-item { display: grid; grid-template-columns: 50px 1fr; gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+    .curiosity-item:last-child { border-bottom: 1px solid var(--line); }
+    .number { color: var(--sun); font-size: .85rem; font-weight: 900; padding-top: 4px; }
+    .curiosity-item h3 { margin: 0 0 7px; font-size: 1.12rem; letter-spacing: -.03em; }
+    .curiosity-item p { color: var(--muted); margin-bottom: 0; font-size: .9rem; }
+
+    .uses-band { display: grid; grid-template-columns: .88fr 1.12fr; gap: 40px; align-items: center; }
+    .use-panel { background: var(--sun); border-radius: var(--radius-lg); padding: 33px; min-height: 330px; position: relative; overflow: hidden; }
+    .use-panel::after { content: "N"; position: absolute; right: -10px; bottom: -55px; font-size: 18rem; line-height: 1; font-weight: 900; color: rgba(255,250,240,.23); }
+    .use-panel h2 { position: relative; z-index: 1; font-size: clamp(2rem, 4vw, 3.6rem); max-width: 350px; }
+    .use-panel p { position: relative; z-index: 1; max-width: 350px; color: #5f422a; }
+    .use-list { display: grid; gap: 18px; }
+    .use-row { display: grid; grid-template-columns: 42px 1fr; gap: 18px; align-items: start; }
+    .use-dot { width: 42px; height: 42px; border-radius: 12px; background: var(--leaf-deep); color: var(--cream); display: grid; place-items: center; font-weight: 900; }
+    .use-row h3 { font-size: 1rem; margin: 0 0 3px; }
+    .use-row p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .care-note { margin-top: 26px; padding: 17px 20px; border-left: 3px solid var(--leaf-deep); border-radius: 0 14px 14px 0; background: rgba(255,250,240,.66); color: var(--ink-soft); font-size: .86rem; }
+    .care-note strong { color: var(--ink); }
+
+    .qr-section { padding: 92px 0 110px; }
+    .qr-card { display: grid; grid-template-columns: 1fr auto; gap: 45px; align-items: center; padding: 40px; border-radius: var(--radius-lg); background: var(--leaf-deep); color: var(--cream); box-shadow: var(--shadow); }
+    .qr-card .section-kicker { color: var(--lime); }
+    .qr-card h2 { max-width: 510px; }
+    .qr-card p { color: #d4e2cf; max-width: 530px; margin: 19px 0 0; }
+    .qr-wrap { width: 190px; height: 190px; padding: 13px; border-radius: 18px; background: var(--cream); box-shadow: 0 12px 30px rgba(23,58,52,.25); }
+    .qr-wrap img { width: 100%; height: 100%; }
+    .qr-caption { font-size: .72rem; color: #cfe0c5; margin-top: 12px; max-width: 190px; text-align: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: .76rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+    .footer-inner p { max-width: 650px; margin: 0; }
+    .footer-tag { color: var(--ink); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+
+    [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    @media (max-width: 880px) {
+      .nav { gap: 14px; }
+      .header-pill { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 55px; }
+      .hero-art { min-height: 470px; max-width: 680px; width: 100%; margin: 0 auto; }
+      .adult-grid, .curiosity-layout, .uses-band { grid-template-columns: 1fr; }
+      .growth-card { min-height: 500px; }
+      .curiosity-layout { gap: 30px; }
+      .use-panel { min-height: 260px; }
+    }
+
+    @media (max-width: 620px) {
+      .wrap, .header-inner { width: min(100% - 28px, 1180px); }
+      .site-header { position: static; }
+      .nav a:nth-child(2) { display: none; }
+      h1 { font-size: clamp(3.15rem, 17vw, 5rem); }
+      .fact-strip { grid-template-columns: 1fr; }
+      .fact { padding: 15px 18px; }
+      .hero-art { min-height: 370px; border-radius: 36% 36% 18px 18px; }
+      .tree-hero { width: 104%; left: -3%; height: 96%; }
+      .section { padding: 72px 0; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 18px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-card { min-height: 210px; }
+      .qr-card { grid-template-columns: 1fr; padding: 28px; gap: 28px; }
+      .qr-wrap { width: 165px; height: 165px; }
+      .footer-inner { display: block; }
+      .footer-tag { display: block; margin-bottom: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Neem, volver al inicio">
+        <span class="brand-mark" aria-hidden="true"><span>✦</span></span>
+        <span>NEEM / GUÍA DE CAMPO</span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#adulto">De adulto</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#qr">QR</a>
+      </nav>
+      <span class="header-pill">Azadirachta indica</span>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy-block">
+        <div class="eyebrow">Ficha visual · Meliaceae</div>
+        <h1 id="hero-title">El árbol que convierte el calor en sombra viva.</h1>
+        <p class="hero-copy">El neem es un árbol tropical de copa amplia, hojas compuestas y pequeñas flores blancas. De adulto, su presencia se nota antes de acercarse: una gran mancha verde, ligera y persistente.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#adulto">Ver cómo crece <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="#curiosidades">4 curiosidades</a>
+        </div>
+        <div class="fact-strip" role="group" aria-label="Datos rápidos">
+          <div class="fact"><span class="fact-value">12–20 m</span><span class="fact-label">altura habitual adulta</span></div>
+          <div class="fact"><span class="fact-value">Perenne</span><span class="fact-label">hojas gran parte del año</span></div>
+          <div class="fact"><span class="fact-value">Sol y calor</span><span class="fact-label">su ambiente favorito</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg class="tree-hero" viewBox="0 0 560 590" role="img" aria-labelledby="tree-title tree-desc">
+          <title id="tree-title">Neem adulto de copa amplia</title>
+          <desc id="tree-desc">Ilustración estilizada de un árbol alto con tronco ramificado y copa verde.</desc>
+          <defs>
+            <linearGradient id="trunkGradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#76543a"/><stop offset=".52" stop-color="#a37248"/><stop offset="1" stop-color="#5f422f"/></linearGradient>
+            <linearGradient id="crownGradient" x1=".1" x2=".9" y1=".1" y2="1"><stop offset="0" stop-color="#6f9b64"/><stop offset="1" stop-color="#2e684d"/></linearGradient>
+          </defs>
+          <ellipse cx="284" cy="552" rx="195" ry="22" fill="#244d3f" opacity=".20"/>
+          <path d="M273 548 C278 481 266 392 286 311 C298 260 292 213 300 167 L327 169 C323 237 329 281 323 336 C316 414 344 483 335 548 Z" fill="url(#trunkGradient)"/>
+          <path d="M301 333 C271 292 231 246 202 193 L218 183 C255 221 292 262 318 292 Z" fill="#825c3c"/>
+          <path d="M315 281 C354 237 390 196 430 178 L438 190 C399 217 362 264 331 318 Z" fill="#825c3c"/>
+          <path d="M298 228 C268 187 257 151 242 114 L255 109 C279 150 295 184 312 215 Z" fill="#825c3c"/>
+          <path d="M322 214 C347 170 364 133 392 106 L403 116 C373 153 357 189 335 235 Z" fill="#825c3c"/>
+          <g fill="#2e684d">
+            <ellipse cx="173" cy="167" rx="91" ry="72"/><ellipse cx="236" cy="111" rx="104" ry="77"/><ellipse cx="333" cy="97" rx="110" ry="83"/><ellipse cx="429" cy="155" rx="94" ry="69"/><ellipse cx="380" cy="218" rx="121" ry="77"/><ellipse cx="228" cy="229" rx="120" ry="80"/><ellipse cx="297" cy="174" rx="152" ry="94"/>
+          </g>
+          <g fill="#527f55" opacity=".82">
+            <ellipse cx="191" cy="115" rx="65" ry="43"/><ellipse cx="300" cy="72" rx="70" ry="48"/><ellipse cx="401" cy="122" rx="63" ry="45"/><ellipse cx="250" cy="190" rx="79" ry="46"/><ellipse cx="390" cy="206" rx="74" ry="42"/>
+          </g>
+          <g fill="#b4c96b" opacity=".73">
+            <circle cx="152" cy="163" r="7"/><circle cx="221" cy="91" r="6"/><circle cx="274" cy="131" r="8"/><circle cx="363" cy="65" r="7"/><circle cx="427" cy="145" r="6"/><circle cx="345" cy="205" r="8"/><circle cx="214" cy="218" r="6"/><circle cx="394" cy="244" r="5"/>
+          </g>
+          <g fill="#edb66d" opacity=".72"><circle cx="178" cy="130" r="3"/><circle cx="330" cy="114" r="3"/><circle cx="449" cy="174" r="3"/><circle cx="280" cy="211" r="3"/></g>
+        </svg>
+        <div class="hero-note"><strong>Una copa que respira</strong>Hojas finas y ramas abiertas: sombra sin aspecto compacto.</div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="adulto" aria-labelledby="adulto-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="section-kicker">01 / Cuando crece</div>
+            <h2 id="adulto-title">De semilla a árbol de presencia.</h2>
+          </div>
+          <p class="section-intro">En clima cálido y con buen drenaje, el neem crece con rapidez. Su forma adulta combina un tronco firme con una copa ancha y aireada.</p>
+        </div>
+        <div class="adult-grid">
+          <div class="growth-card" data-reveal>
+            <h3>Así se ve un ejemplar adulto.</h3>
+            <small>La silueta es orientativa: la forma final cambia según el espacio, el viento y la poda.</small>
+            <svg viewBox="0 0 470 620" aria-hidden="true">
+              <defs>
+                <linearGradient id="growthCanopy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#759b61"/><stop offset="1" stop-color="#35684d"/></linearGradient>
+                <linearGradient id="growthTrunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#714a31"/><stop offset=".5" stop-color="#ad7c50"/><stop offset="1" stop-color="#523625"/></linearGradient>
+              </defs>
+              <path d="M109 609 H388" stroke="#b6cd70" stroke-width="2" opacity=".25"/>
+              <path d="M226 604 C219 510 206 424 227 333 C238 288 236 247 246 207 L273 207 C274 279 273 331 278 388 C284 474 285 538 294 604 Z" fill="url(#growthTrunk)"/>
+              <path d="M245 360 C194 316 155 272 111 220 L127 207 C182 256 221 286 263 322 Z" fill="#774c32"/>
+              <path d="M267 315 C312 273 352 232 394 213 L404 228 C355 261 320 302 280 358 Z" fill="#774c32"/>
+              <path d="M254 260 C232 224 217 179 208 135 L223 132 C241 177 255 210 269 242 Z" fill="#774c32"/>
+              <path d="M280 243 C302 198 329 160 361 134 L372 147 C342 177 321 219 293 271 Z" fill="#774c32"/>
+              <g fill="url(#growthCanopy)">
+                <ellipse cx="109" cy="219" rx="96" ry="74"/><ellipse cx="167" cy="142" rx="112" ry="87"/><ellipse cx="270" cy="113" rx="124" ry="93"/><ellipse cx="390" cy="207" rx="88" ry="70"/><ellipse cx="336" cy="259" rx="126" ry="85"/><ellipse cx="173" cy="287" rx="114" ry="72"/><ellipse cx="245" cy="212" rx="162" ry="104"/>
+              </g>
+              <g fill="#86a766" opacity=".64"><ellipse cx="160" cy="110" rx="70" ry="46"/><ellipse cx="270" cy="70" rx="74" ry="45"/><ellipse cx="364" cy="178" rx="55" ry="38"/><ellipse cx="171" cy="248" rx="67" ry="42"/></g>
+              <g fill="#bfd36e" opacity=".7"><circle cx="105" cy="187" r="6"/><circle cx="167" cy="115" r="7"/><circle cx="229" cy="145" r="5"/><circle cx="319" cy="89" r="7"/><circle cx="395" cy="219" r="5"/><circle cx="319" cy="241" r="6"/><circle cx="183" cy="287" r="5"/></g>
+            </svg>
+            <div class="height-tag"><b>12–20 m</b>altura habitual en buenas condiciones</div>
+          </div>
+
+          <div class="detail-grid">
+            <article class="detail-card" data-reveal>
+              <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20V5M12 9c-3.5-1.7-6.1-1.4-7.8.8M12 13c3.6-1.7 6.2-1.2 7.8.8M12 7c1.3-3 3.4-4.4 6.2-4.5"/><path d="M12 17c-3.3-2.1-5.9-1.8-7.6.2"/></svg></div>
+              <div><h3>Tronco y ramas</h3><p>Tronco grisáceo, ramificación alta y una silueta que se abre con los años.</p></div>
+            </article>
+            <article class="detail-card" data-reveal>
+              <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 18C5 9.5 10.2 4 19 4c0 8.6-5.1 14-14 14Z"/><path d="M5 18c3.5-3.1 7.2-6.5 11.6-10.1"/></svg></div>
+              <div><h3>Hojas compuestas</h3><p>Muchos folíolos alargados, verdes y con borde serrado en cada hoja.</p></div>
+            </article>
+            <article class="detail-card" data-reveal>
+              <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20V8M12 12c-4.4 0-6-2.4-6-5.5C9 6.5 11.2 8 12 12ZM12 15c4.2 0 6-2.2 6-5.1-3.1 0-5.2 1.8-6 5.1Z"/><circle cx="12" cy="5" r="1.5"/></svg></div>
+              <div><h3>Flores pequeñas</h3><p>Flores blancas y fragantes, reunidas en grupos colgantes durante la floración.</p></div>
+            </article>
+            <article class="detail-card" data-reveal>
+              <div class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20c-4.2-1.5-6.4-4.1-6.4-7.3A5.6 5.6 0 0 1 12 7a5.6 5.6 0 0 1 6.4 5.7c0 3.2-2.2 5.8-6.4 7.3Z"/><path d="M12 7c-.7-2.2.1-3.8 2.2-4.7M12 7c-2.1-1.1-3.3-2.4-3.4-4.2"/></svg></div>
+              <div><h3>Fruto tipo drupa</h3><p>Fruto ovalado que madura hacia tonos amarillos y contiene una semilla.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="curiosidades" aria-labelledby="curiosidades-title">
+      <div class="wrap curiosity-layout">
+        <div data-reveal>
+          <div class="section-kicker">02 / Curiosidades</div>
+          <h2 id="curiosidades-title">Pequeños detalles, gran carácter.</h2>
+          <p class="curiosity-lead">El neem no destaca solo por su tamaño. También tiene una relación particular con el clima, la agricultura y la vida cotidiana.</p>
+          <div class="curiosity-stamp"><span class="stamp-circle" aria-hidden="true">✦</span><span>OBSERVAR<br />ANTES DE NOMBRAR</span></div>
+        </div>
+        <div class="curiosity-list">
+          <article class="curiosity-item" data-reveal><div class="number">01</div><div><h3>Le gusta el sol de verdad.</h3><p>Prefiere lugares cálidos y soleados. Una vez establecido puede tolerar periodos secos, pero no lleva bien las heladas intensas ni los suelos encharcados.</p></div></article>
+          <article class="curiosity-item" data-reveal><div class="number">02</div><div><h3>El fruto no es una nuez.</h3><p>Botánicamente es una drupa: una pieza carnosa con una semilla dura en el centro, parecida en forma a una aceituna pequeña.</p></div></article>
+          <article class="curiosity-item" data-reveal><div class="number">03</div><div><h3>Su nombre cambia según el lugar.</h3><p>Neem, nim y margosa son nombres comunes usados para la misma especie: <em>Azadirachta indica</em>.</p></div></article>
+          <article class="curiosity-item" data-reveal><div class="number">04</div><div><h3>La sombra también es una estrategia.</h3><p>Su copa amplia se utiliza en paisajismo, calles y parcelas de climas cálidos; además, el árbol puede funcionar como cortavientos.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" aria-labelledby="usos-title">
+      <div class="wrap uses-band">
+        <div class="use-panel" data-reveal>
+          <div class="section-kicker">03 / Qué se aprovecha</div>
+          <h2 id="usos-title">Mucho más que una planta bonita.</h2>
+          <p>Sus hojas, frutos y semillas forman parte de usos tradicionales y agrícolas, especialmente en regiones cálidas.</p>
+        </div>
+        <div data-reveal>
+          <div class="use-list">
+            <div class="use-row"><span class="use-dot">↗</span><div><h3>Agroecología</h3><p>Extractos de semillas y hojas se investigan y usan como apoyo para el manejo de algunas plagas.</p></div></div>
+            <div class="use-row"><span class="use-dot">✦</span><div><h3>Sombra y paisaje</h3><p>Su porte y follaje lo convierten en un árbol de sombra en jardines y espacios abiertos de clima tropical.</p></div></div>
+            <div class="use-row"><span class="use-dot">≈</span><div><h3>Tradición local</h3><p>En distintos lugares sus partes se han usado en prácticas culturales, cosmética y cuidado tradicional.</p></div></div>
+          </div>
+          <div class="care-note"><strong>Nota de seguridad:</strong> que un producto sea “natural” no significa que sea inocuo. El aceite y las semillas no deben ingerirse sin orientación profesional; mantén los preparados fuera del alcance de niñas, niños y mascotas.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="qr-section" id="qr" aria-labelledby="qr-title">
+      <div class="wrap">
+        <div class="qr-card" data-reveal>
+          <div>
+            <div class="section-kicker">04 / Llévatelo contigo</div>
+            <h2 id="qr-title">Escanea y amplía la ficha.</h2>
+            <p>El código QR abre una referencia botánica ampliada sobre <em>Azadirachta indica</em>. El archivo <strong>neem-qr.svg</strong> está incluido para imprimirlo, compartirlo o sustituirlo por la URL pública de esta página cuando la publiques.</p>
+          </div>
+          <div>
+            <div class="qr-wrap"><img src="neem-qr.svg" alt="Código QR que abre una referencia sobre Azadirachta indica" /></div>
+            <div class="qr-caption">Referencia: es.wikipedia.org/wiki/Azadirachta_indica</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-tag">Neem / Guía visual</span>
+      <p>Ficha educativa basada en descripciones botánicas generales de <em>Azadirachta indica</em>. Las cifras de tamaño son orientativas: cambian con el clima, el suelo y el manejo del árbol.</p>
+      <span id="year"></span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const items = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(item => observer.observe(item));
+    } else {
+      items.forEach(item => item.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
